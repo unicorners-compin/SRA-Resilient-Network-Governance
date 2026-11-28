@@ -152,20 +152,16 @@ This is not merely a transient congestion issue but a structural vulnerability: 
     \label{fig:intro_scenario}
 \end{figure}
 
-The root of this fragility lies in a flawed focus on reactive symptoms rather than proactive structural governance.
-Prior work has largely attempted to patch this issue through \rev{three} dominant approaches, yet \rev{all} fall short of addressing the underlying cause:
+Prior work addresses congestion through \rev{three} dominant approaches, each leaving the structural cause unresolved:
 \begin{itemize}
-    \item \textbf{Reactive Load-Aware Routing (e.g., \cite{Macabale2020Cradle}):} These methods adjust paths based on transient metrics like queue length. They are essentially \textit{symptomatic treatments} that oscillate under delayed feedback at high load.
-    \item \rev{\textbf{Dynamic Link-Weight and Open-Loop Centrality Optimization (e.g., \cite{Fortz2000OSPF,Upadhyay2024OpticalBC}):} Classical IGP/OSPF weight tuning searches for link weights via combinatorial local search, while static centrality-based routing assigns one-shot penalties to high-betweenness nodes. When applied iteratively without state damping or temporal dwell regularization, discrete shortest-path boundary jumps trigger severe route flapping.}
-    \item \textbf{Black-box AI Control (e.g., \cite{Wei2023GRLPS}):} While Deep Reinforcement Learning (DRL) agents can implicitly learn topology features, they function as uninterpretable ``black boxes,'' lacking the formal stability guarantees required for mission-critical infrastructure.
+    \item \textbf{Reactive Load-Aware Routing (e.g., \cite{Macabale2020Cradle}):} Adjusts paths using transient metrics such as queue length; as a symptomatic fix, it oscillates under delayed feedback at high load.
+    \item \rev{\textbf{Dynamic Link-Weight and Open-Loop Centrality Optimization (e.g., \cite{Fortz2000OSPF,Upadhyay2024OpticalBC}):} Searches IGP/OSPF link weights locally or assigns one-shot betweenness penalties; repeated without state damping or dwell regularization, discrete shortest-path jumps trigger severe route flapping.}
+    \item \textbf{Black-box AI Control (e.g., \cite{Wei2023GRLPS}):} Implicitly learns topology features via DRL, yet acts as an uninterpretable black box lacking formal stability guarantees.
 \end{itemize}
 
-\rev{\textbf{Explicit Research Gap:} Despite extensive progress in traffic engineering, a critical theoretical and architectural gap remains: \textit{how to design a white-box, closed-loop supervisory control law that actively reshapes the routing cost landscape to disperse structural stress concentration, while mathematically guaranteeing global set attractivity, bounded tracking energy, and non-chattering practical stability across discontinuous shortest-path switching boundaries.} As summarized in Table~\ref{tab:related_work_comparison}, existing solutions fail to couple historical stress integration with temporal switching regularization.}
+\rev{\textbf{Explicit Research Gap:} A critical theoretical gap remains: \textit{how to design a white-box, closed-loop supervisory control law that actively reshapes the routing cost landscape to disperse structural stress while guaranteeing global set attractivity, bounded tracking energy, and non-chattering stability across discontinuous switching boundaries.} As summarized in Table~\ref{tab:related_work_comparison}, existing methods fail to couple historical stress integration with temporal switching regularization.}
 
-To bridge this gap, we propose a paradigm shift from reactive pathfinding to proactive \textit{stress governance}, inspired by the concept of ``relaxation'' in physical systems.
-We introduce the System Relaxation Algorithm (SRA), a model-driven control system designed to disperse structural stress by dynamically reshaping the network's cost landscape.
-Unlike black-box approaches, SRA operates as an interpretable, white-box dynamical system: it employs a ``leaky integrator'' mechanism \rev{coupled with a minimum dwell-time constraint} to accumulate historical stress into a controllable state variable, thereby guiding the network toward an emergent equilibrium of load balance (Fig.~\ref{fig:intro_scenario}).
-Crucially, this control paradigm aligns directly with Software-Defined Networking (SDN) architectures, leveraging the controller's global view to calculate stress and its centralized authority to enforce the resulting cost policies \cite{hou2020reliable}.
+To bridge this gap, we introduce the System Relaxation Algorithm (SRA), a white-box dynamical controller inspired by physical relaxation. Using a leaky integrator \rev{with minimum dwell-time regularization}, SRA accumulates historical stress into a controllable state variable to reshape node costs toward balanced load (Fig.~\ref{fig:intro_scenario}), matching Software-Defined Networking (SDN) global visibility and centralized cost enforcement \cite{hou2020reliable}.
 
 \begin{table*}[t]
 \centering
@@ -189,12 +185,12 @@ Crucially, this control paradigm aligns directly with Software-Defined Networkin
 
 Our main contributions are summarized as follows:
 \begin{enumerate}
-    \item \textbf{A Unified Control-Theoretic Framework:} We formalize structural stress \rev{(both topological betweenness and demand/capacity-weighted load)} as a controllable state variable within a closed-loop dynamical system. This framework decouples structural stress governance from low-level pathfinding, treating static routing \rev{($\alpha=0$) and memoryless reactive centrality routing ($\alpha=1$)} as degenerate boundary cases.
-    \item \textbf{Rigorous Analysis of Discontinuous Dynamics:} We model discrete path switching in centrality-governed routing as a \textit{non-smooth dynamical system}. Using Krasovskii differential inclusions and piecewise Lyapunov functions, we prove \rev{global convergence to a compact invariant attracting set, bounded tracking energy under the Dissipation-Injection Law, and explicit peak-shaving capacity conditions}.
-    \item \textbf{Topology-Dependent Intelligence \rev{and Comprehensive Validation}:} Through extensive simulations \rev{across BA, WS, ER, G\'EANT (\texttt{Geant2012}), Deltacom, and UsCarrier topologies---including component ablations, stronger baselines, skewed/time-varying traffic, and sensing noise---}we demonstrate that SRA acts as a \textit{proactive performance optimizer} in heterogeneous networks and shifts to a \textit{resilience enhancement mechanism} in homogeneous networks.
+    \item \textbf{Unified Control-Theoretic Framework:} We model structural stress \rev{(topological BC and demand/capacity-weighted load)} as a controllable closed-loop state that decouples governance from pathfinding and recovers static routing \rev{($\alpha=0$) and memoryless reactive centrality ($\alpha=1$)} as boundary cases.
+    \item \textbf{Non-Smooth Stability Proofs:} Modeling path switching via Krasovskii differential inclusions and piecewise Lyapunov functions, we prove \rev{global convergence to a compact invariant attracting set, bounded tracking energy, and explicit peak-shaving capacity conditions}.
+    \item \textbf{Topology-Aware \rev{Validation}:} Extensive simulations \rev{across BA, WS, ER, G\'EANT (\texttt{Geant2012}), Deltacom, and UsCarrier---including ablations, stronger baselines, skewed/time-varying traffic, and sensing noise---}show that SRA acts as a \textit{proactive capacity optimizer} in heterogeneous graphs and a \textit{resilience enhancer} in homogeneous ones.
 \end{enumerate}
 
-The remainder of this paper is organized as follows: Section~\ref{sec:related_work} categorizes the existing literature and positions SRA within the routing landscape; Section~\ref{sec:model} establishes the theoretical model, non-smooth stability proofs, and capacity bridge; Section~\ref{sec:simulation} presents the empirical validation across the topological spectrum; and Section~\ref{sec:discussion_conclusion} discusses limitations and concludes the paper.
+The remainder of this paper covers related work (Section~\ref{sec:related_work}), the theoretical model and stability proofs (Section~\ref{sec:model}), simulation analysis (Section~\ref{sec:simulation}), and limitations and conclusion (Section~\ref{sec:discussion_conclusion}).
 
 
 
@@ -400,33 +396,27 @@ A full centrality evaluation in SRA uses Brandes' algorithm \cite{Brandes2001Fas
 \label{sec:convergence_analysis}
 \label{subsec:attractivity}
 
-Because shortest-path routing switches discontinuously across polyhedral boundaries, we analyze the hybrid dynamics using discrete-time differential inclusions \cite{Aubin1984Differential}. Under $T_d=1$ (or for $T_d>1$, at block boundaries $\tau_m = m T_d$ via sampled inclusion $F_{T_d}$ with effective step $\alpha_{T_d} = 1 - (1-\alpha)^{T_d} \in (0,1)$ and invariant set $\Omega_{T_d}$), the state evolution on $X = [0,1]^N$ follows the set-valued map:
+Because shortest-path routing switches discontinuously across polyhedral boundaries, we analyze the hybrid dynamics using discrete-time differential inclusions \cite{Aubin1984Differential}. Under $T_d=1$ (or for $T_d>1$, at block boundaries $\tau_m = m T_d$ via sampled inclusion $F_{T_d}$ with effective step $\alpha_{T_d} = 1 - (1-\alpha)^{T_d} \in (0,1)$ and invariant set $\Omega_{T_d}$), the state evolution on $X = [0,1]^N$ follows:
 \begin{equation}\label{eq:inclusion_map}
 S^{(k+1)} \in F(S^{(k)}) := (1-\alpha)S^{(k)}+\alpha\,\mathcal{N}(S^{(k)})
 \end{equation}
-where $\mathcal{N}(S) := \bigcap_{\delta > 0} \overline{\mathrm{co}}\big(\mathrm{norm}(\kappa(B_\delta(S)))\big)$ is the \textbf{Krasovskii regularization} of $\mathrm{norm}(\kappa(\cdot))$. Geometrically, this operation takes the closed convex hull of all limit points in a vanishing neighborhood of $S$, filling in the discontinuities across discrete routing and tie-breaking boundaries to yield a mathematically tractable inclusion.
+where $\mathcal{N}(S) := \bigcap_{\delta > 0} \overline{\mathrm{co}}\big(\mathrm{norm}(\kappa(B_\delta(S)))\big)$ is the \textbf{Krasovskii regularization} taking the closed convex hull of limit points around $S$ across discrete routing and tie-breaking boundaries.
 
 \begin{lemma}[Global Confinement and Safety]
 \label{lemma:invariance}
-Let the state space be the unit hypercube $X=[0,1]^N$.
-The discrete-time inclusion for SRA, $S^{(k+1)}\in F(S^{(k)})$, is strictly confined within $X$: $X$ is a \textbf{compact, positively invariant set} ($F(X) \subset X$) and is \rev{exponentially attracting for any out-of-bounds perturbation $S^{(0)} \in [-1/\beta_I + \epsilon, \infty)^N$}.
-\textit{Physical Interpretation:} Normalized structural stress never diverges to infinity; the system possesses an intrinsic safety boundary enforced by max-normalization.
+Let the state space be $X=[0,1]^N$. The inclusion $S^{(k+1)}\in F(S^{(k)})$ is strictly confined within $X$: $X$ is a \textbf{compact, positively invariant set} ($F(X) \subset X$) and is \rev{exponentially attracting for any out-of-bounds perturbation $S^{(0)} \in [-1/\beta_I + \epsilon, \infty)^N$}, so normalized stress never diverges.
 \end{lemma}
 \begin{proof}[Proof Sketch]
-If $S^{(k)} \in X$, its successor $S^{(k+1)}$ is a convex combination of elements in $X$ and thus remains inside $X$. For any perturbed initialization $S^{(0)} \notin X$, the $\ell_\infty$ distance to $X$ contracts geometrically by $(1-\alpha)$ per step (complete proof in Supplementary Material Section~S-A).
+Convexity of $X$ preserves $F(X)\subset X$, while out-of-bounds $\ell_\infty$ distance contracts geometrically by $(1-\alpha)$ per step (Supplementary Material Section~S-A).
 \end{proof}
-
-With global confinement established, we verify the topological regularity of the set-valued update map.
 
 \begin{proposition}[Topological Regularity]
 \label{prop:usc}
 The set-valued map $F(\cdot)$ defined in \eqref{eq:inclusion_map} is \textbf{Upper Semi-Continuous (USC)} with \textbf{non-empty, compact, and convex} values.
 \end{proposition}
 \begin{proof}[Proof Sketch]
-Piecewise constancy of $\mathcal{N}(S)$ over the finite family of path configurations (Assumption~3) ensures that the graph of $F$ is closed on the compact space $X$, establishing the USC property (Supplementary Material Section~S-B).
+Piecewise constancy of $\mathcal{N}(S)$ over finite path configurations (Assumption~3) ensures a closed graph on compact $X$, giving USC (Supplementary Material Section~S-B).
 \end{proof}
-
-Combining global confinement (Lemma~\ref{lemma:invariance}) with topological regularity (Proposition~\ref{prop:usc}) determines the system's asymptotic behavior.
 
 \begin{theorem}[\rev{Global Convergence to a Compact Invariant Attracting Set}]
 \label{thm:attractor}
@@ -434,25 +424,25 @@ For the discrete-time inclusion \eqref{eq:inclusion_map}, the nested intersectio
 \begin{equation}\label{eq:omega_nested_def}
 \rev{\Omega := \bigcap_{n=0}^{\infty} F^n(X) \subset X:=[0,1]^N}
 \end{equation}
-is a \textbf{non-empty, compact, and positively invariant global attracting set} ($F(\Omega)=\Omega$), such that for any initial configuration $S^{(0)}\in X$:
+is a \textbf{non-empty, compact, and positively invariant global attracting set} ($F(\Omega)=\Omega$), such that for any $S^{(0)}\in X$:
 \begin{equation}\label{eq:attractor_convergence}
 \mathrm{dist}\big(S^{(k)},\Omega\big)\ \to\ 0\qquad (k\to\infty).
 \end{equation}
 \end{theorem}
 \begin{proof}[Proof Sketch]
-Since $X$ is compact and positively invariant ($F(X)\subset X$) and $F$ is USC with compact values (Proposition~\ref{prop:usc}), $K_n:=F^n(X)$ forms a nested chain of non-empty compact sets $K_{n+1} \subset K_n$. By Cantor's intersection theorem, $\Omega = \bigcap_{n\ge 0} K_n$ is non-empty, compact, invariant, and globally attracting from any $S^{(0)} \in X$ (Supplementary Material Section~S-C).
+Since $F(X)\subset X$ and $F$ is USC with compact values (Proposition~\ref{prop:usc}), $K_n:=F^n(X)$ forms a nested compact chain whose intersection $\Omega$ is non-empty, invariant, and globally attracting by Cantor's intersection theorem (Supplementary Material Section~S-C).
 \end{proof}
 
 \rev{\begin{remark}[Attraction to a Limit Set vs. Unique Point Equilibrium]
 \label{rem:attractor_vs_unique}
-We emphasize that Theorem~\ref{thm:attractor} proves convergence to a \textit{compact invariant set} $\Omega$ rather than a unique fixed point $S^\star$. Across discontinuous shortest-path partition boundaries, a single static equilibrium does not generally exist unless one routing configuration is self-consistent inside its partition cell (Corollary~\ref{cor:local_convergence}). Otherwise, trajectories settle into bounded invariant orbits (e.g., multi-path switching cycles) in $\Omega$, whose tracking-energy upper bound is given by Theorem~\ref{thm:drop_jump} and tightened by dwell time $T_d$ (Theorem~\ref{thm:epsilon_tube}).
+Theorem~\ref{thm:attractor} proves convergence to a \textit{compact invariant set} $\Omega$ rather than a unique fixed point $S^\star$. Across discontinuous partition boundaries, trajectories settle into bounded invariant orbits in $\Omega$ (unless self-consistent inside one cell, Corollary~\ref{cor:local_convergence}), whose tracking-energy upper bound is given by Theorem~\ref{thm:drop_jump} and tightened by dwell time $T_d$ (Theorem~\ref{thm:epsilon_tube}).
 \end{remark}}
 
 \subsection{Energy Dissipation and Bounded Oscillation Analysis}
 \label{subsec:lyapunov}
 
-While attraction to $\Omega$ ensures safety, it does not quantify oscillation amplitudes across switching boundaries. We therefore introduce a \textbf{piecewise Lyapunov tracking function}.
-\rev{At iteration $k$, with active target $q^{(k)} := \mathrm{norm}(\kappa^{(k)}) \in [0,1]^N$ driving $S^{(k+1)} = (1-\alpha)S^{(k)} + \alpha q^{(k)}$ in Algorithm~\ref{alg:sra}, define the instantaneous tracking energy $E_k$ and set-distance function $V(S)$:}
+To quantify oscillation amplitudes across switching boundaries, we introduce a \textbf{piecewise Lyapunov tracking function}.
+\rev{At iteration $k$, with active target $q^{(k)} := \mathrm{norm}(\kappa^{(k)}) \in [0,1]^N$ driving $S^{(k+1)} = (1-\alpha)S^{(k)} + \alpha q^{(k)}$ in Algorithm~\ref{alg:sra}, define instantaneous tracking energy $E_k$ and set distance $V(S)$:}
 \begin{equation}\label{eq:lyapunov_def}
 \begin{gathered}
 E_k := \|S^{(k)} - q^{(k)}\|_2^2,\\[-2pt]
@@ -460,7 +450,7 @@ V(S) := \min_{c\in\mathcal N(S)}\|S-c\|_2^2.
 \end{gathered}
 \end{equation}
 \rev{Whenever $q^{(k)} \in \mathcal{N}(S^{(k)})$ (all steps for $T_d=1$, and block onsets $k=\tau_m$ for $T_d>1$), $V(S^{(k)}) \le E_k$, with equality in each partition interior where $\mathcal{N}(S^{(k)}) = \{q^{(k)}\}$.}
-Let $\bar{\Delta} := \max_{\ell, m} \|v_\ell - v_m\|_2$ denote the Euclidean diameter of $\{v_1, \dots, v_M\}$, representing the worst-case switching shock.
+Let $\bar{\Delta} := \max_{\ell, m} \|v_\ell - v_m\|_2$ denote the worst-case switching shock across $\{v_1, \dots, v_M\}$.
 
 \begin{theorem}[The Dissipation-Injection Law]
 \label{thm:drop_jump}
@@ -477,34 +467,34 @@ When the path set holds ($q^{(k+1)} = q^{(k)}$), the injection term vanishes and
 \end{equation}
 \end{theorem}
 \begin{proof}[Proof Sketch]
-Applying the Weighted Young's Inequality ($\lambda = \alpha/(1-\alpha)$) to $S^{(k+1)} - q^{(k+1)} = (1-\alpha)(S^{(k)} - q^{(k)}) + (q^{(k)} - q^{(k+1)})$ decouples one-step evolution into contractive dissipation $(1-\alpha)E_k$ and bounded switching injection $\frac{1}{\alpha}\bar{\Delta}^2$, yielding geometric ultimate boundedness (Supplementary Material Section~S-D).
+Weighted Young's Inequality ($\lambda = \alpha/(1-\alpha)$) on $S^{(k+1)} - q^{(k+1)} = (1-\alpha)(S^{(k)} - q^{(k)}) + (q^{(k)} - q^{(k+1)})$ decouples one-step evolution into contractive dissipation $(1-\alpha)E_k$ and bounded switching injection $\bar{\Delta}^2/\alpha$ (Supplementary Material Section~S-D).
 \end{proof}
 
-This theorem reveals two competing forces governing SRA stability: the \textbf{Dissipation Term} $(1-\alpha)E_k$ drains tracking energy via leaky integration, while the \textbf{Injection Term} $\bar{\Delta}^2/\alpha$ reflects discrete path-switching shocks. Because injections are uniformly bounded by $\bar{\Delta}^2$, trajectories settle into a bounded low-energy orbit; when the topology locks onto a constant path set, injection vanishes completely:
+This balances leaky-integrator dissipation $(1-\alpha)E_k$ against bounded switching shocks $\bar{\Delta}^2/\alpha$; when the topology locks onto a fixed path set, injection vanishes:
 
 \begin{corollary}[Ideal Linear Convergence]
 \label{cor:local_convergence}
-If the shortest-path set remains constant ($q^{(k)} \equiv c$), the injection term vanishes and the update simplifies to a linear contraction map:
+If the shortest-path set remains constant ($q^{(k)} \equiv c$), the update simplifies to the linear contraction
 \begin{equation}\label{eq:linear_update}
 S^{(k+1)}=(1-\alpha)S^{(k)}+\alpha c,
 \end{equation}
-which converges exponentially to the unique fixed point $S^\star=c$ at a rate of $(1-\alpha)$.
+converging exponentially to $S^\star=c$ at rate $(1-\alpha)$.
 \end{corollary}
 \begin{proof}[Proof Sketch]
-Follows directly from the Banach Fixed-Point Theorem via $\|S^{(k+1)}-S^\star\|_2 = (1-\alpha)\|S^{(k)}-S^\star\|_2$, confirming exponential decay (Supplementary Material Section~S-E).
+By Banach's Fixed-Point Theorem, $\|S^{(k+1)}-S^\star\|_2 = (1-\alpha)\|S^{(k)}-S^\star\|_2$ (Supplementary Material Section~S-E).
 \end{proof}
 
 \subsection{Convergence Rate and Practical Stability via Temporal Regularization}
 \label{subsec:practical_stability_rate}
 
-Theorem~\ref{thm:drop_jump} establishes ultimate energy boundedness, yet engineering deployment further asks how quickly the system enters this bounded orbit and how high-frequency route chattering is suppressed. We address both by introducing a \textbf{minimum dwell time $T_d \ge 1$} as temporal regularization in Algorithm~\ref{alg:sra}, partitioning iterations into dwell blocks $[\tau_m, \tau_{m+1}-1]$ with $\tau_m = m T_d$ and $\tau_{m+1} = \tau_m + T_d$.
-\rev{Let $S_m := S^{(\tau_m)}$ and $V_m := E_{\tau_m} = \|S^{(\tau_m)} - q^{(\tau_m)}\|_2^2$ denote the state and tracking energy at block onset (where $q^{(\tau_m)} \in \mathcal{N}(S^{(\tau_m)})$, so $V(S_m) \le V_m$).}
+To convert bounded energy into fast relaxation and chattering suppression, we enforce a \textbf{minimum dwell time $T_d \ge 1$} partitioning iterations into dwell blocks $[\tau_m, \tau_{m+1}-1]$ with $\tau_m = m T_d$.
+\rev{Let $S_m := S^{(\tau_m)}$ and $V_m := E_{\tau_m} = \|S^{(\tau_m)} - q^{(\tau_m)}\|_2^2$ (where $q^{(\tau_m)} \in \mathcal{N}(S^{(\tau_m)})$, so $V(S_m) \le V_m$).}
 
 \begin{proposition}[Block-wise Dissipation Dynamics]
 \label{prop:block_dynamics}
-Under temporal regularization $T_d$ in Algorithm~\ref{alg:sra}, the active path set and $q^{(\tau_m+t)} \equiv q^{(\tau_m)}$ remain fixed for $t \in \{0, \dots, T_d-1\}$. With $\gamma:=1-\alpha$ and $\tilde C:=\bar\Delta^2/\alpha$, the system exhibits a \textbf{contract-then-jump} behavior:
+Under $T_d$ in Algorithm~\ref{alg:sra}, active paths and $q^{(\tau_m+t)} \equiv q^{(\tau_m)}$ hold fixed for $t \in \{0, \dots, T_d-1\}$. With $\gamma:=1-\alpha$ and $\tilde C:=\bar\Delta^2/\alpha$:
 \begin{itemize}
-    \item[\textit{(i)}] \textbf{Intra-block Cooling:} Tracking energy decays exponentially over $t \in \{0, \dots, T_d-1\}$:
+    \item[\textit{(i)}] \textbf{Intra-block Cooling:} Energy decays exponentially over $t \in \{0, \dots, T_d-1\}$:
     \begin{equation}\label{eq:intra_block}
     \rev{E_{\tau_m+t} = \gamma^{\,2t}V_m \le \gamma^{\,t}V_m.}
     \end{equation}
@@ -515,53 +505,53 @@ Under temporal regularization $T_d$ in Algorithm~\ref{alg:sra}, the active path 
 \end{itemize}
 \end{proposition}
 \begin{proof}[Proof Sketch]
-Fixed paths within a block give $T_d-1$ pure cooling steps via Corollary~\ref{cor:local_convergence}, combined with at most one switching injection at the block boundary $\tau_{m+1}$ (Supplementary Material Section~S-F).
+Fixed paths give $T_d-1$ cooling steps via Corollary~\ref{cor:local_convergence} plus at most one switching injection at $\tau_{m+1}$ (Supplementary Material Section~S-F).
 \end{proof}
 
 \begin{theorem}[Tunable Convergence to an $\varepsilon$-Attractor]
 \label{thm:epsilon_tube}
 Let $\gamma \in (0,1)$ and $\tilde C > 0$. System trajectories satisfy:
 \begin{itemize}
-    \item[\textit{(a)}] \textbf{Steady-State Radius:} Block-onset energy ultimately enters a bounded tube:
+    \item[\textit{(a)}] \textbf{Steady-State Radius:} Block-onset energy enters a bounded tube:
     \begin{equation}\label{eq:limsup_radius}
     \limsup_{m\to\infty}V_m\ \le\ \frac{\tilde C}{1-\gamma^{T_d}}.
     \end{equation}
-    \item[\textit{(b)}] \textbf{Finite-Time Entry:} For any target radius $\varepsilon^2 > \frac{\tilde C}{1-\gamma^{T_d}}$, $V_m \le \varepsilon^2$ holds for $m \ge M(\varepsilon)$, where $M(\varepsilon)=0$ if $V_0 \le \varepsilon^2 - \frac{\tilde C}{1-\gamma^{T_d}}$ and otherwise:
+    \item[\textit{(b)}] \textbf{Finite-Time Entry:} For any $\varepsilon^2 > \frac{\tilde C}{1-\gamma^{T_d}}$, $V_m \le \varepsilon^2$ for $m \ge M(\varepsilon)$, where $M(\varepsilon)=0$ if $V_0 \le \varepsilon^2 - \frac{\tilde C}{1-\gamma^{T_d}}$ and otherwise:
     \begin{equation}\label{eq:finite_time_blocks}
     \rev{M(\varepsilon) := \left\lceil \frac{\ln\!\big((\varepsilon^2 - \frac{\tilde C}{1-\gamma^{T_d}})/V_0\big)}{T_d \ln \gamma} \right\rceil.}
     \end{equation}
 \end{itemize}
 \end{theorem}
 \begin{proof}[Proof Sketch]
-Unrolling the linear recurrence \eqref{eq:inter_block} yields a geometric series converging to \eqref{eq:limsup_radius} and establishing finite-time entry bound \eqref{eq:finite_time_blocks} (Supplementary Material Section~S-G).
+Unrolling \eqref{eq:inter_block} yields a geometric series converging to \eqref{eq:limsup_radius} and giving \eqref{eq:finite_time_blocks} (Supplementary Material Section~S-G).
 \end{proof}
 
 \begin{theorem}[The Practical Stability Guarantee]
 \label{thm:practical_stability}
 With minimum dwell time $T_d \ge 1$, SRA guarantees:
 \begin{itemize}
-    \item[\textit{(a)}] \textbf{Chattering Suppression:} \rev{Over any $T$-step horizon, switches obey $N_{\text{sw}}(T) \le \lceil T/T_d \rceil$, so asymptotic switching frequency satisfies $\bar{f}_{\text{sw}} = \limsup_{T\to\infty} N_{\text{sw}}(T)/T \le 1/T_d$.}
-    \item[\textit{(b)}] \textbf{Tunable Residual Bound:} \rev{The asymptotic block-onset tracking energy bound $\tilde{C}/(1-\gamma^{T_d})$ decreases monotonically toward $\tilde{C}$ as $T_d$ increases.}
+    \item[\textit{(a)}] \textbf{Chattering Suppression:} \rev{Over any $T$-step horizon, switches obey $N_{\text{sw}}(T) \le \lceil T/T_d \rceil$, bounding asymptotic switching frequency by $\bar{f}_{\text{sw}} = \limsup_{T\to\infty} N_{\text{sw}}(T)/T \le 1/T_d$.}
+    \item[\textit{(b)}] \textbf{Tunable Residual Bound:} \rev{The block-onset tracking energy bound $\tilde{C}/(1-\gamma^{T_d})$ decreases monotonically toward $\tilde{C}$ with $T_d$.}
 \end{itemize}
 \end{theorem}
 \begin{proof}[Proof Sketch]
-Direct consequence of block-wise switching gating and Theorem~\ref{thm:epsilon_tube} (Supplementary Material Section~S-H).
+Follows directly from block-wise dwell gating and Theorem~\ref{thm:epsilon_tube} (Supplementary Material Section~S-H).
 \end{proof}
 
-Equation~\eqref{eq:limsup_radius} yields a closed-form sizing rule: given a target stability margin $R_{\text{target}}^2 > \tilde C$, the required dwell time is
+Equation~\eqref{eq:limsup_radius} yields a closed-form sizing rule: for target margin $R_{\text{target}}^2 > \tilde C$, choose
 \begin{equation}\label{eq:design_parameter_Td}
 T_d\ \ge\ \Big\lceil \frac{\ln(1-\tilde C/R_{\text{target}}^2)}{\ln \gamma}\Big\rceil,
 \end{equation}
-trading linear horizon increases for exponential shrinkage of excess residual energy above $\tilde{C}$.
+trading linear horizon increases for exponential shrinkage of excess energy above $\tilde{C}$.
 
 \subsection{From Structural Stability to Capacity Expansion}
 \label{subsec:theory_bridge}
 
-Establishing convergence guarantees safety, yet practical traffic engineering requires connecting \textit{dynamical stability} to \textit{network throughput capacity}. We next derive sufficient conditions under which peak-shaving switching events strictly expand the network's robust and actual capacity regions without creating higher secondary bottlenecks.
+We next link peak-stress relaxation directly to network throughput capacity, establishing when path switching lowers peak centrality without creating a higher secondary bottleneck.
 
 \begin{lemma}[\rev{Peak-Shaving Certificate under Non-Overloading Diversion}]
 \label{lem:block-budget}
-\rev{At a block boundary $m \to m+1$ with unique peak node $u$ ($\kappa_u^{(m)} = \kappa_{\max}^{(m)} > \kappa_j^{(m)}$ for $j \neq u$), suppose updated costs $C^{(m+1)}$ shed load $\Delta_u^- := \kappa_u^{(m)} - \kappa_u^{(m+1)} > 0$ from $u$ while each $j \neq u$ incurs net increment $B_j^{(m)} := (\kappa_j^{(m+1)} - \kappa_j^{(m)})_+ \ge 0$. Under the \textbf{Non-Overloading Diversion Condition} for $\delta \in (0, \Delta_u^-]$:
+\rev{At block boundary $m \to m+1$ with unique peak node $u$ ($\kappa_u^{(m)} = \kappa_{\max}^{(m)} > \kappa_j^{(m)}$ for $j \neq u$), suppose updated costs $C^{(m+1)}$ shed load $\Delta_u^- := \kappa_u^{(m)} - \kappa_u^{(m+1)} > 0$ from $u$ while each $j \neq u$ incurs net increment $B_j^{(m)} := (\kappa_j^{(m+1)} - \kappa_j^{(m)})_+ \ge 0$. Under the \textbf{Non-Overloading Diversion Condition} for $\delta \in (0, \Delta_u^-]$:
 \begin{equation}\label{eq:non_overloading_diversion}
 \kappa_j^{(m)} + B_j^{(m)} \le \kappa_{\max}^{(m)} - \delta, \qquad \forall j \in V \setminus \{u\},
 \end{equation}
@@ -571,10 +561,10 @@ the post-switch peak strictly drops:}
 \end{equation}
 \end{lemma}
 \begin{proof}[Proof Sketch]
-Load shedding at $u$ gives $\kappa_u^{(m+1)} = \kappa_{\max}^{(m)} - \Delta_u^- \le \kappa_{\max}^{(m)} - \delta$, while \eqref{eq:non_overloading_diversion} keeps every $j\neq u$ at or below $\kappa_{\max}^{(m)} - \delta$ (Supplementary Material Section~S-I).
+Load shedding gives $\kappa_u^{(m+1)} \le \kappa_{\max}^{(m)} - \delta$, while \eqref{eq:non_overloading_diversion} caps every $j\neq u$ at $\kappa_{\max}^{(m)} - \delta$ (Supplementary Material Section~S-I).
 \end{proof}
 
-\rev{Under a transit-only flow-conservation queuing model with OD rate multiplier $\rho > 0$, node $i$ receives arrival rate $\lambda_i(\rho) = \rho\,\kappa_i(S)$ for $W_{st}\equiv 1$ ($\lambda_i(\rho) = \rho\,\mu_i\,\widetilde{\kappa}_i(S;W,\mu)$ in general) and remains queue-stable iff $\lambda_i(\rho) < \mu_i$ for all $i \in V$. Taking $\mu_i/0 := +\infty$ and $\kappa_{\max} > 0$, the stability supremum is $\rho_{\max}(\kappa) = \min_{i \in V} (\mu_i / \kappa_i)$, lower-bounded by the \textit{Robust Capacity Lower Bound} $L(\kappa) := \mu_{\min}/\kappa_{\max}$ ($\mu_{\min} := \min_{i \in V} \mu_i$); packet-level simulations additionally meter endpoint processing (validated empirically in Fig.~\ref{fig:peak_validation}).}
+\rev{Under a transit-only flow-conservation queuing model with OD rate multiplier $\rho > 0$, node $i$ receives arrival rate $\lambda_i(\rho) = \rho\,\kappa_i(S)$ for $W_{st}\equiv 1$ ($\lambda_i(\rho) = \rho\,\mu_i\,\widetilde{\kappa}_i(S;W,\mu)$ in general) and remains queue-stable iff $\lambda_i(\rho) < \mu_i$ for all $i \in V$. Taking $\mu_i/0 := +\infty$ and $\kappa_{\max} > 0$, the stability supremum is $\rho_{\max}(\kappa) = \min_{i \in V} (\mu_i / \kappa_i)$, lower-bounded by $L(\kappa) := \mu_{\min}/\kappa_{\max}$ ($\mu_{\min} := \min_{i \in V} \mu_i$); packet-level simulations additionally meter endpoint processing (validated in Fig.~\ref{fig:peak_validation}).}
 
 \begin{proposition}[\rev{Expansion of Robust and Actual Network Capacity}]
 \label{prop:perf-bridge}
@@ -588,7 +578,7 @@ L(\kappa') = \frac{\mu_{\min}}{\kappa'_{\max}} > \frac{\mu_{\min}}{\kappa_{\max}
 \begin{equation}\label{eq:exact_capacity_ratio}
 \frac{\rho_{\max}(\kappa')}{\rho_{\max}(\kappa)} = \frac{\kappa_{\max}}{\kappa'_{\max}} > 1.
 \end{equation}
-For heterogeneous $\mu_i > 0$ and demands $W_{st} \ge 0$, generalized stress $\widetilde{\kappa}_i(S; W, \mu)$ (Eq.~\eqref{eq:generalized_stress}) similarly gives $\rho_{\max}(\widetilde{\kappa}) = 1/\widetilde{\kappa}_{\max}$ and $\rho_{\max}(\widetilde{\kappa}')/\rho_{\max}(\widetilde{\kappa}) = \widetilde{\kappa}_{\max}/\widetilde{\kappa}'_{\max} > 1$ whenever $\widetilde{\kappa}'_{\max} < \widetilde{\kappa}_{\max}$.
+For heterogeneous $\mu_i > 0$ and demands $W_{st} \ge 0$, $\widetilde{\kappa}_i(S; W, \mu)$ (Eq.~\eqref{eq:generalized_stress}) similarly gives $\rho_{\max}(\widetilde{\kappa}) = 1/\widetilde{\kappa}_{\max}$ and $\rho_{\max}(\widetilde{\kappa}')/\rho_{\max}(\widetilde{\kappa}) = \widetilde{\kappa}_{\max}/\widetilde{\kappa}'_{\max} > 1$ whenever $\widetilde{\kappa}'_{\max} < \widetilde{\kappa}_{\max}$.
 \item \emph{Sufficient Condition for Unweighted BC under Heterogeneous Rates:} With $\rho_0 := \rho_{\max}(\kappa) = \min_{i \in V}(\mu_i/\kappa_i)$, unweighted BC achieves $\rho_{\max}(\kappa') \ge \rho_0$ (strictly $>$ under strict inequalities) if:
 \begin{equation}\label{eq:hetero_capacity_condition}
 \frac{\mu_u}{\kappa_{\max} - d} \ge \rho_0,\;\; \frac{\mu_j}{\kappa_j + B_j} \ge \rho_0,\; \forall j \neq u.
@@ -596,11 +586,11 @@ For heterogeneous $\mu_i > 0$ and demands $W_{st} \ge 0$, generalized stress $\w
 \end{enumerate}}
 \end{proposition}
 \begin{proof}[Proof Sketch]
-Follows directly from $\kappa'_{\max}<\kappa_{\max}$, taking extrema over $i\in V$, and substituting $\kappa'_u,\kappa'_j$ bounds into $\min_i (\mu_i/\kappa'_i)$ (Supplementary Material Section~S-J).
+Follows from $\kappa'_{\max}<\kappa_{\max}$, taking extrema over $i\in V$, and substituting $\kappa'_u,\kappa'_j$ bounds into $\min_i (\mu_i/\kappa'_i)$ (Supplementary Material Section~S-J).
 \end{proof}
 
 \begin{remark}[Structural vs. Artificial Constraints]
-It is crucial to distinguish between \textit{artificial congestion} caused by shortest-path concentration and \textit{topological hard limits} (physical bridges or cut-vertices). SRA removes artificial bottlenecks whenever alternate paths exist (Lemma~\ref{lem:block-budget}), whereas capacity in cut-limited topologies remains bounded by physical cuts (Section~\ref{subsec:limitations}).
+SRA removes \textit{artificial congestion} caused by shortest-path concentration whenever alternate paths exist (Lemma~\ref{lem:block-budget}), whereas capacity in cut-limited topologies remains bounded by physical cuts (Section~\ref{subsec:limitations}).
 \end{remark}
 
 \section{Simulation Analysis}
@@ -716,21 +706,21 @@ Table~\ref{tab:structural_benefits_stats} reports the macroscopic equilibrium pr
 \begin{figure*}[t]
     \centering
     \subfloat[BA network: SRA acts as a proactive performance optimizer.\label{fig:perf_ba_stacked}]{%
-    \begin{minipage}{0.86\textwidth}
+    \begin{minipage}{0.84\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_ba.eps}
+        \includegraphics[width=\textwidth,height=0.178\textheight,keepaspectratio]{performance_comparison_ba.eps}
     \end{minipage}
     }\\[-2pt]
     \subfloat[WS network: SRA maintains stability beyond the congestion knee.\label{fig:perf_ws_stacked}]{%
-    \begin{minipage}{0.86\textwidth}
+    \begin{minipage}{0.84\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_ws.eps}
+        \includegraphics[width=\textwidth,height=0.178\textheight,keepaspectratio]{performance_comparison_ws.eps}
     \end{minipage}
     }\\[-2pt]
     \subfloat[ER network: SRA trades latency for reliability under structural limits.\label{fig:perf_er_stacked}]{%
-    \begin{minipage}{0.86\textwidth}
+    \begin{minipage}{0.84\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_er.eps}
+        \includegraphics[width=\textwidth,height=0.178\textheight,keepaspectratio]{performance_comparison_er.eps}
     \end{minipage}
     }
     \caption{Comparative dynamic traffic performance across the topological spectrum. The results confirm SRA's ability to transition its control strategy based on the underlying network structure.}
@@ -757,18 +747,7 @@ Fig.~\ref{fig:robustness_summary_stats} shows a sustained $>60\%$ PDR advantage 
 \rev{\subsection{Component Ablation Study and Comparison Against Stronger Baselines}
 \label{subsec:ablation_baselines}
 
-To isolate the contribution of each architectural component in SRA and benchmark against stronger traffic-engineering baselines, we conducted a 30-seed controlled ablation campaign across BA, WS, and ER topologies ($N=100$, $K_{\max}=200$, $T=1{,}000$ packet-simulation steps, evaluating the terminal $800$-step steady-state orbit after a $200$-step warmup) over nine variants (Table~\ref{tab:ablation_results}):
-\begin{enumerate}
-    \item \textbf{Dijkstra (Static Shortest Path):} Open-loop baseline with fixed unit node costs $C_i \equiv 1$.
-    \item \textbf{LIRP-D (Reactive Queue-Driven):} Local queue-length deflection baseline.
-    \item \textbf{Static BC (One-Shot Centrality Penalty):} Open-loop structural heuristic setting $C_i = 1 + \beta_I\,\mathrm{norm}(\kappa_i^{(0)})$ without closed-loop integration.
-    \item \textbf{FT-Inspired IGP Penalty (Memoryless \cite{Fortz2000OSPF}):} Applies Fortz--Thorup convex piecewise-linear utilization penalties to normalized node stress at every control epoch without EWMA memory or dwell gating (a node-cost heuristic rather than link-weight local search).
-    \item \textbf{FT-Inspired Damped IGP ($T_d=1$):} EWMA-smoothed version of the FT-inspired penalty without dwell-time gating, isolating temporal dwell regularization from cost smoothing.
-    \item \textbf{Memoryless Reactive BC ($\alpha=1$):} Removes historical memory ($S^{(k+1)} = \mathrm{norm}(\kappa^{(k)})$), corresponding to Remark~\ref{rem:reactive_routing}.
-    \item \textbf{Unnormalized SRA (No Max-Normalization):} Feeds raw $\kappa^{(k)}/N^2$ into Eq.~\eqref{eq:pressure_update} without $\mathrm{norm}(\cdot)$.
-    \item \textbf{SRA w/o Dwell ($T_d = 1$):} Keeps leaky integration ($\alpha=0.1$) and normalization, but disables dwell regularization.
-    \item \textbf{Full SRA ($\alpha=0.1, \beta_I=10, T_d=5$):} The complete closed-loop governance mechanism.
-\end{enumerate}
+To isolate each component of SRA and benchmark against stronger baselines, we conducted a 30-seed campaign across BA, WS, and ER topologies ($N=100, K_{\max}=200, T=1{,}000$, evaluating the terminal $800$-step orbit after $200$-step warmup) over nine variants (Table~\ref{tab:ablation_results}): open-loop \textit{Dijkstra} ($C_i \equiv 1$); queue-deflecting \textit{LIRP-D}; one-shot \textit{Static BC} ($C_i = 1 + \beta_I\,\mathrm{norm}(\kappa_i^{(0)})$); \textit{FT-Inspired IGP Penalty (Memoryless \cite{Fortz2000OSPF})}, which applies Fortz--Thorup convex piecewise-linear utilization penalties to normalized node stress without EWMA or dwell gating (a node-cost heuristic rather than link-weight local search); \textit{FT-Inspired Damped IGP} (EWMA-smoothed, $T_d=1$); \textit{Memoryless Reactive BC} ($\alpha=1$, Remark~\ref{rem:reactive_routing}, $S^{(k+1)}=\mathrm{norm}(\kappa^{(k)})$); \textit{Unnormalized SRA} (feeding $\kappa^{(k)}/N^2$ into Eq.~\eqref{eq:pressure_update} without $\mathrm{norm}(\cdot)$); \textit{SRA w/o Dwell} ($\alpha=0.1, T_d=1$); and \textit{Full SRA} ($\alpha=0.1, \beta_I=10, T_d=5$).
 
 \begin{table*}[t]
 \centering
@@ -803,7 +782,7 @@ The quantitative results at heavy load ($\rho = 0.9$, 30 trials with normal-appr
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.91\textwidth]{fig_revision_ablation_baselines.pdf}
+    \includegraphics[width=0.86\textwidth]{fig_revision_ablation_baselines.pdf}
     \caption{\rev{Component ablation and baseline comparison across 30 trials (shaded bands/error bars denote 95\% CI). (a) Throughput vs.\ load on BA ($N=100$). (b) Loss rate and switching frequency at $\rho=0.9$, showing Full SRA ($T_d=5$) cuts flapping by $80.4\%$ ($99.5\% \to 19.5\%$) vs.\ $\alpha=1$, $T_d=1$, and FT-inspired IGP heuristics. (c) Cross-topology throughput at $\rho=0.9$ (BA, WS, ER).}}
     \label{fig:ablation_baselines}
 \end{figure*}
@@ -820,7 +799,7 @@ To test realistic operational environments with non-uniform demand, heterogeneou
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.92\textwidth]{fig_revision_hetero_timevarying_noise.pdf}
+    \includegraphics[width=0.86\textwidth]{fig_revision_hetero_timevarying_noise.pdf}
     \caption{\rev{Robustness under non-uniform traffic, bimodal heterogeneous capacities, time-varying surges with hotspot permutation, and sensing noise (30 trials, 95\% CI). (a) Skewed Pareto gravity traffic $W_{st}$ and degree-decoupled bimodal capacities: Generalized Weighted SRA ($\widetilde{\kappa}_i$) significantly outperforms Dijkstra, Reactive BC ($\alpha=1$), FT-Inspired IGP Penalty, Static BC, and Topology-Only SRA ($p_{\text{Holm}} = 8.67 \times 10^{-6}$). (b) Cold-start delivered throughput over $1{,}000$ steps under a surge plus hotspot shift at $t=350$ ($\rho: 0.6 \to 1.1 \to 0.7$). (c) Sensitivity to multiplicative sensing noise $\sigma \in [0\%, 30\%]$.}}
     \label{fig:hetero_timevarying_noise}
 \end{figure*}
@@ -828,29 +807,29 @@ To test realistic operational environments with non-uniform demand, heterogeneou
 \rev{\subsection{Hyperparameter Sensitivity, Scalability, and Real-World Backbone Validation}
 \label{subsec:scalability_eval}
 
-Finally, we justify the controller hyperparameters $(\alpha, \beta_I, T_d)$ and evaluate computational scaling across $N \in \{50, 100, 200, 300, 500\}$ alongside three official Internet Topology Zoo \cite{Knight2011TopologyZoo} carrier backbones: \textbf{G\'EANT (\texttt{Geant2012}, $N=40, E=61$)}, \textbf{Deltacom ($N=113, E=161$)}, and \textbf{UsCarrier ($N=158, E=189$)}.
+We conclude by justifying $(\alpha, \beta_I, T_d)$ and evaluating scalability across $N \in \{50, 100, 200, 300, 500\}$ alongside three Internet Topology Zoo \cite{Knight2011TopologyZoo} backbones: \textbf{G\'EANT (\texttt{Geant2012}, $N=40, E=61$)}, \textbf{Deltacom ($N=113, E=161$)}, and \textbf{UsCarrier ($N=158, E=189$)}.
 
 \paragraph{1) Joint $(\alpha, \beta_I)$ and Dwell-Time $T_d$ Sensitivity}
-Fig.~\ref{fig:sensitivity_3d} displays 3D response surfaces across $\alpha \in [0.05, 0.50] \times \beta_I \in [5.0, 50.0]$ on BA ($N=100, \rho=0.8$). Control-theoretically, $\alpha$ governs discrete relaxation time constant $\tau_{\text{relax}} = -1/\ln(1-\alpha) \approx 1/\alpha$ epochs while $\beta_I$ scales cost penalties relative to hop diameter. A broad plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10.0, 40.0]$ sustains $\sim 74$--$75$~pkts/step throughput, $\sim 0.06$ loss, and $\sim 0.5$--$0.6$-step latency, indicating low sensitivity around $(\alpha=0.1, \beta_I=10)$. In Fig.~\ref{fig:dwell_scalability}(a) ($T_d \in \{1,2,3,5,8,10\}$, $K_{\max}=200, T=1{,}000$), increasing $T_d$ from $1$ to $5$ cuts switching monotonically from $99.5\%$ ($100.0\%$ tail) to $19.5\%$ ($20.0\%$ tail) while holding $99.99\%$ PDR at $T_d \in \{1,2,3\}$ and $99.43\%$ PDR ($89.50$ pkts/step) at $T_d=5$, whereas $T_d \in \{8, 10\}$ reduces switching further ($12.0\%, 9.5\%$) at the expense of sluggish transient adaptation ($93.15\%, 90.40\%$ PDR). Hence $(\alpha=0.1, \beta_I=10, T_d=5)$ lies squarely at the Pareto knee.
+Fig.~\ref{fig:sensitivity_3d} displays 3D response surfaces over $\alpha \in [0.05, 0.50] \times \beta_I \in [5.0, 50.0]$ on BA ($N=100, \rho=0.8$). Here $\alpha$ sets relaxation time $\tau_{\text{relax}} = -1/\ln(1-\alpha) \approx 1/\alpha$ epochs and $\beta_I$ scales cost penalties relative to hop diameter; a wide plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10.0, 40.0]$ sustains $\sim 74$--$75$~pkts/step throughput, $\sim 0.06$ loss, and $\sim 0.5$--$0.6$-step latency. In Fig.~\ref{fig:dwell_scalability}(a) ($T_d \in \{1,2,3,5,8,10\}$, $K_{\max}=200, T=1{,}000$), raising $T_d$ from $1$ to $5$ cuts switching monotonically from $99.5\%$ ($100.0\%$ tail) to $19.5\%$ ($20.0\%$ tail) while holding $99.43\%$ PDR ($89.50$ pkts/step), whereas $T_d \in \{8, 10\}$ reduces switching ($12.0\%, 9.5\%$) at the cost of sluggish adaptation ($93.15\%, 90.40\%$ PDR). Thus $(\alpha=0.1, \beta_I=10, T_d=5)$ sits at the Pareto knee.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.90\textwidth]{sensitivity_3d_surfaces_full.pdf}
+    \includegraphics[width=0.85\textwidth]{sensitivity_3d_surfaces_full.pdf}
     \caption{\rev{Three-dimensional hyperparameter sensitivity surfaces across learning rate $\alpha \in [0.05, 0.50]$ and pressure-cost gain $\beta_I \in [5.0, 50.0]$ on BA networks ($N=100, \rho=0.8$), showing (left) Throughput (packets/timestep), (center) Packet Loss Rate, and (right) Average Latency (timesteps). The wide, flat performance plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10, 40]$ around $(\alpha=0.1, \beta_I=10)$ shows stable performance across a wide hyperparameter range.}}
     \label{fig:sensitivity_3d}
 \end{figure*}
 
 \paragraph{2) Computational Scalability and Real-World Carrier Backbones}
-Table~\ref{tab:scalability_table} and Fig.~\ref{fig:dwell_scalability}(b) report single-threaded pure-Python/NetworkX wall-clock evaluation times (\texttt{Eval (ms)}), $T_d=5$ amortized per-epoch cost (\texttt{Amort.\ (ms)}) on an Intel Xeon Gold 6248R (3.0~GHz), and scaling performance under unified $\rho=0.85, K_{\max}=200, T=1{,}000, (\alpha=0.1, \beta_I=10, T_d=5)$:
+Table~\ref{tab:scalability_table} and Fig.~\ref{fig:dwell_scalability}(b) summarize single-threaded pure-Python/NetworkX timings (Intel Xeon Gold 6248R, 3.0~GHz) and scaling under unified $\rho=0.85, K_{\max}=200, T=1{,}000, (\alpha=0.1, \beta_I=10, T_d=5)$:
 \begin{itemize}
-    \item \textbf{Empirical $O(N(E + N\log N))$ Scaling:} Per-evaluation runtime scales smoothly along the fitted $O(N(E+N\log N))$ curve from $13.89 \pm 3.32$~ms ($2.82$~ms amortized) on G\'EANT ($N=40$) and $160.16 \pm 4.07$~ms ($32.15$~ms amortized) on Deltacom ($N=113$) to $151.20 \pm 3.43$~ms ($30.35$~ms amortized) at $N=100$ and $4585.10 \pm 42.16$~ms ($917.52$~ms amortized at $T_d=5$) at $N=500$, remaining sub-second amortized per epoch within multi-second SDN control-plane intervals (Assumption~2).
-    \item \textbf{Amplified Gains vs.\ Unnormalized Collapse:} As BA scale grows from $N=50$ to $500$, hub concentration drives Dijkstra's drop rate from $8.92\%$ to $54.46\%$, while SRA's seedwise throughput gain widens from $\mathbf{+10.40\%}$ ($N=50$) and $\mathbf{+32.48\%}$ ($N=100$) to $\mathbf{+114.56\%}$ ($N=500$, cutting loss $>21\times$ to $2.57\%$). Conversely, Unnormalized SRA ($\kappa^{(k)}/N^2$) degrades to $96.97\%$ ($N=200$), $90.99\%$ ($N=300$), and $\mathbf{82.64\%}$ PDR ($351.05$ vs.\ $413.89$ pkts/step at $N=500$), confirming empirically that $1/N^2$ scaling loses effective loop gain whereas max-normalization preserves unit-bounded feedback in $X=[0,1]^N$ (Lemma~\ref{lemma:invariance}).
+    \item \textbf{Empirical $O(N(E + N\log N))$ Scaling:} Per-evaluation runtime follows $O(N(E+N\log N))$ from $13.89 \pm 3.32$~ms ($2.82$~ms amortized) on G\'EANT to $4585.10 \pm 42.16$~ms ($917.52$~ms amortized at $T_d=5$) at $N=500$, staying sub-second amortized per epoch within SDN control intervals (Assumption~2).
+    \item \textbf{Amplified Gains vs.\ Unnormalized Collapse:} As BA scale grows from $N=50$ to $500$, Dijkstra drop rate rises from $8.92\%$ to $54.46\%$, while SRA's seedwise throughput gain widens from $\mathbf{+10.40\%}$ ($N=50$) and $\mathbf{+32.48\%}$ ($N=100$) to $\mathbf{+114.56\%}$ ($N=500$, cutting loss $>21\times$ to $2.57\%$). By contrast, Unnormalized SRA ($\kappa^{(k)}/N^2$) falls to $96.97\%$ ($N=200$), $90.99\%$ ($N=300$), and $\mathbf{82.64\%}$ PDR ($351.05$ vs.\ $413.89$ pkts/step at $N=500$), confirming empirically that $1/N^2$ scaling loses effective loop gain whereas max-normalization preserves unit-bounded feedback in $X=[0,1]^N$ (Lemma~\ref{lemma:invariance}).
     \item \textbf{Real ISP Carrier Validation:} Under identical defaults, SRA cuts peak stress and boosts throughput across all three Topology Zoo backbones \cite{Knight2011TopologyZoo}: \textbf{G\'EANT} ($-42.39\%$ stress, $\mathbf{+28.64\%}$ throughput, loss $25.71\% \to 4.43\%$), \textbf{Deltacom} ($-35.39\%$ stress, $\mathbf{+37.40\%}$ throughput, loss $59.78\% \to 44.74\%$), and sparser \textbf{UsCarrier} ($-29.79\%$ stress, $\mathbf{+18.99\%}$ throughput, loss $76.10\% \to 71.56\%$).
 \end{itemize}}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=0.90\textwidth]{fig_revision_dwell_scalability.pdf}
+    \includegraphics[width=0.85\textwidth]{fig_revision_dwell_scalability.pdf}
     \caption{\rev{Dwell-time sensitivity and network scalability analysis (30 trials, shaded bands and error bars denote 95\% confidence intervals). (a) Minimum dwell time $T_d \in \{1,2,3,5,8,10\}$ monotonic trade-off between packet delivery ratio and route-switching frequency $\bar{f}_{\text{sw}}$. (b) Per-evaluation pure-Python/NetworkX wall-clock computation time (ms) vs.\ network size $N \in [50, 500]$ across BA and WS networks, closely matching the least-squares fitted $O(N(E+N\log N))$ theoretical curve.}}
     \label{fig:dwell_scalability}
 \end{figure*}
@@ -887,10 +866,10 @@ WS Small-World & 500 & 2000 & $4586.97 \pm 39.12$ & $917.91$ & $41.00\%$ & $389.
 \label{sec:discussion_conclusion}
 
 \subsection{\rev{Synthesis of Theoretical and Empirical Findings}}
-In this paper, we introduced, analyzed, and validated the System Relaxation Algorithm (SRA) as a model-driven closed-loop governance mechanism against structural stress concentration. By synthesizing network centrality theory with non-smooth differential inclusions \cite{Aubin1984Differential}, we established formal global stability guarantees for discrete path-switching dynamics and demonstrated across synthetic and real-world topologies that SRA adapts its control behavior to the underlying network geometry:
+We modeled SRA as a non-smooth differential inclusion \cite{Aubin1984Differential}, proving global convergence and bounded tracking energy while validating topology-aware control across synthetic and carrier networks:
 \begin{itemize}
-    \item \textbf{In Heterogeneous Scale-Free and Carrier Landscapes (BA, G\'EANT, Deltacom, UsCarrier):} SRA acts as a \textit{proactive capacity expander}, reducing peak centrality by $29.79\%$--$83.76\%$ at a modest $5.63\%$ path-length stretch on BA, boosting effective throughput by $+18.99\%$ to $+37.40\%$ on Internet Topology Zoo carrier backbones (and $+114.56\%$ on $N=500$ BA graphs) while yielding a $>60\%$ PDR advantage under targeted hub removal.
-    \item \textbf{In Hybrid and Homogeneous Landscapes (WS, ER):} SRA acts as a \textit{stability and resilience governor}, preventing post-knee congestion collapse while avoiding unnecessary path stretch when the topology is already balanced.
+    \item \textbf{Heterogeneous and Carrier Topologies (BA, G\'EANT, Deltacom, UsCarrier):} Cuts peak centrality by $29.79\%$--$83.76\%$ ($5.63\%$ path stretch on BA), boosts throughput by $+18.99\%$ to $+37.40\%$ on Topology Zoo backbones ($+114.56\%$ on $N=500$ BA), and sustains $>60\%$ PDR advantage under hub removal.
+    \item \textbf{Hybrid and Homogeneous Topologies (WS, ER):} Suppresses post-knee congestion collapse without unnecessary detours on already balanced topologies.
 \end{itemize}
 
 \rev{\subsection{Explicit Assumptions, Failure Cases, and Limitations}
