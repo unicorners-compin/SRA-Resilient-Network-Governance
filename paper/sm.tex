@@ -98,7 +98,9 @@ Scaling and translation preserve the USC property and non-empty, compact, convex
 \section{Proof of Theorem 1}
 \label{app:proof_thm_attractor}
 \begin{IEEEproof}
-\rev{\textit{(a) Nested Sequence of Compact Forward Images:}
+\rev{(When $T_d > 1$, the same argument applies at block-onset epochs $\tau_m = m T_d$ to the sampled inclusion $F_{T_d}$ with step $\alpha_{T_d} = 1 - (1-\alpha)^{T_d}$ and attracting set $\Omega_{T_d}$.)
+
+\textit{(a) Nested Sequence of Compact Forward Images:}
 Define the forward image sequence $K_0 := X = [0,1]^N$ and $K_{n+1} := F(K_n) = \bigcup_{S \in K_n} F(S)$ for $n \ge 0$. By Lemma~1, $K_1 = F(X) \subset X = K_0$. By induction, $K_{n+1} \subset K_n$ for all $n \ge 0$. Because $F$ is upper semi-continuous with non-empty compact values (Proposition~1) and the image of a compact set under a compact-valued USC map is compact \cite{Aubin1984Differential}, each $K_n$ is a non-empty compact subset of $X$.
 
 \textit{(b) Non-Emptiness and Compactness of $\Omega$:}
@@ -226,7 +228,7 @@ completing the proof.}
 \section{Proof of Proposition 3}
 \label{app:proof_prop_perf_bridge}
 \begin{IEEEproof}
-\rev{The proof establishes each of the three claims using the peak reduction $\kappa'_{\max} \le \kappa_{\max} - \delta < \kappa_{\max}$ from Lemma~2 (with $d := \Delta_u^- \ge \delta > 0$).
+\rev{Under the transit-only flow-conservation queuing model with $\mu_i/0 := +\infty$ and $\kappa_{\max} > 0$ (where $\rho_{\max}$ denotes the queue-stability supremum), the proof establishes each claim using $\kappa'_{\max} \le \kappa_{\max} - \delta < \kappa_{\max}$ from Lemma~2 (with $d := \Delta_u^- \ge \delta > 0$).
 
 \noindent\textit{(i) Unconditional Expansion of Robust Capacity Lower Bound:}
 For any node service rate vector $\mu = (\mu_i)_{i \in V}$ with $\mu_{\min} = \min_{i \in V} \mu_i > 0$, the actual maximum stable traffic multiplier satisfies
