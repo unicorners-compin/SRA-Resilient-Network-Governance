@@ -650,14 +650,14 @@ Across 100 randomized graphs \rev{with $\mu_i \equiv \mu$}, the \textit{Structur
 \rev{\subsubsection{Verification of Lyapunov Drop-Jump and Dwell-Time Cooling Dynamics}
 Figs.~\ref{fig:lyapunov_dynamics} and~\ref{fig:dwell_cooling} track $V(S^{(k)})$ across epochs: macroscopically (Fig.~\ref{fig:lyapunov_dynamics}(a)), $V(S^{(k)})$ decays into a bounded low-energy regime consistent with attraction to $\Omega$ (Theorem~\ref{thm:attractor}); microscopically (Fig.~\ref{fig:lyapunov_dynamics}(b)), exponential intra-partition cooling at rate $(1-\alpha)^2$ alternates with bounded switching jumps $\le \bar{\Delta}^2/\alpha$ (Eq.~\eqref{eq:drop_jump_one_step}). Setting $T_d=5$ (Fig.~\ref{fig:dwell_cooling}(a)) instead of $T_d=1$ (Fig.~\ref{fig:dwell_cooling}(b)) enforces $T_d-1=4$ cooling steps per block ($E_{\tau_m+t}=\gamma^{2t}V_m$), cutting route-switching frequency by $5\times$ in line with Proposition~\ref{prop:block_dynamics} and Theorem~\ref{thm:practical_stability}.}
 
-\begin{figure}[!t]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{ren_fig2_lyapunov.pdf}
     \caption{\rev{Empirical verification of the Dissipation-Injection Law (Theorem~\ref{thm:drop_jump}). (a) Macroscopic decay of the piecewise Lyapunov energy $V(S^{(k)})$ into a bounded low-energy regime consistent with convergence to $\Omega$. (b) Microscopic steady-state trajectory exhibiting exponential intra-partition dissipation (smooth drops) punctuated by bounded path-switching injections (vertical jumps).}}
     \label{fig:lyapunov_dynamics}
 \end{figure}
 
-\begin{figure}[!t]
+\begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{ren_fig3_dwell_time.pdf}
     \caption{\rev{Empirical verification of Block-wise Dissipation Dynamics (Proposition~\ref{prop:block_dynamics} and Theorem~\ref{thm:practical_stability}). (a) Stabilized SRA with temporal dwell regularization ($T_d=5$) enforces $T_d-1=4$ consecutive intra-block exponential cooling steps between block-boundary updates, suppressing switching frequency by $5\times$. (b) Base SRA without dwell regularization ($T_d=1$) exhibits persistent irregular step-by-step chattering.}}
@@ -667,7 +667,12 @@ Figs.~\ref{fig:lyapunov_dynamics} and~\ref{fig:dwell_cooling} track $V(S^{(k)})$
 \subsection{Macroscopic Structural Relaxation and Equilibrium Analysis}
 \label{subsec:dynamic_relaxation}
 
-\begin{table}[tb]
+Table~\ref{tab:structural_benefits_stats} reports the macroscopic equilibrium properties averaged over 100 realizations per topology class. In heterogeneous BA networks, SRA achieves an \textbf{83.76\%} reduction in peak centrality and a \textbf{75.38\%} reduction in BC standard deviation at the cost of only a \textbf{5.63\%} increase in average path length. In more homogeneous ER and WS topologies, SRA reduces peak centrality by 64.50\% and 48.66\%, respectively, while inducing negligible path stretch ($+0.00\%$ for ER and $+1.78\%$ for WS), confirming that SRA avoids unnecessary detours when the underlying topology is already balanced.
+
+\subsection{Dynamic Performance Verification: The Topology-Aware Duality}
+\label{subsec:dynamic_performance}
+
+\begin{table}[t]
 \centering
 \scriptsize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.05}
 \caption{Analysis of Structural Optimization Benefits of SRA (Mean $\pm$ Std Dev over 100 runs)}
@@ -690,11 +695,6 @@ WS & Peak Centrality & $856.61\pm 169.69$ & $439.76\pm 60.07$ & $-48.66\%$ \\
 \bottomrule
 \end{tabular*}
 \end{table}
-
-Table~\ref{tab:structural_benefits_stats} reports the macroscopic equilibrium properties averaged over 100 realizations per topology class. In heterogeneous BA networks, SRA achieves an \textbf{83.76\%} reduction in peak centrality and a \textbf{75.38\%} reduction in BC standard deviation at the cost of only a \textbf{5.63\%} increase in average path length. In more homogeneous ER and WS topologies, SRA reduces peak centrality by 64.50\% and 48.66\%, respectively, while inducing negligible path stretch ($+0.00\%$ for ER and $+1.78\%$ for WS), confirming that SRA avoids unnecessary detours when the underlying topology is already balanced.
-
-\subsection{Dynamic Performance Verification: The Topology-Aware Duality}
-\label{subsec:dynamic_performance}
 
 \rev{We evaluate five operational KPIs across offered loads: (1) \textit{Throughput} (delivered packets/step), (2) \textit{Packet Loss Rate} and \textit{PDR}, (3) \textit{Mean and P95 Latency}, (4) \textit{Peak Stress Reduction} ($\Delta \kappa_{\max}/\kappa_{\max}$), and (5) \textit{Route Switching Frequency} ($\bar{f}_{\text{sw}}$).} As shown in Fig.~\ref{fig:perf_comparison_stacked}, SRA adapts its control behavior to the network geometry:
 \begin{itemize}
