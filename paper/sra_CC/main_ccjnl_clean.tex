@@ -650,19 +650,19 @@ Across 100 randomized graphs \rev{with $\mu_i \equiv \mu$}, the \textit{Structur
 \rev{\subsubsection{Verification of Lyapunov Drop-Jump and Dwell-Time Cooling Dynamics}
 Figs.~\ref{fig:lyapunov_dynamics} and~\ref{fig:dwell_cooling} track $V(S^{(k)})$ across epochs: macroscopically (Fig.~\ref{fig:lyapunov_dynamics}(a)), $V(S^{(k)})$ decays into a bounded low-energy regime consistent with attraction to $\Omega$ (Theorem~\ref{thm:attractor}); microscopically (Fig.~\ref{fig:lyapunov_dynamics}(b)), exponential intra-partition cooling at rate $(1-\alpha)^2$ alternates with bounded switching jumps $\le \bar{\Delta}^2/\alpha$ (Eq.~\eqref{eq:drop_jump_one_step}). Setting $T_d=5$ (Fig.~\ref{fig:dwell_cooling}(a)) instead of $T_d=1$ (Fig.~\ref{fig:dwell_cooling}(b)) enforces $T_d-1=4$ cooling steps per block ($E_{\tau_m+t}=\gamma^{2t}V_m$), cutting route-switching frequency by $5\times$ in line with Proposition~\ref{prop:block_dynamics} and Theorem~\ref{thm:practical_stability}.}
 
-\begin{figure*}[t]
+\begin{figure}[!t]
     \centering
-    \includegraphics[width=0.88\textwidth]{ren_fig2_lyapunov.pdf}
+    \includegraphics[width=\columnwidth]{ren_fig2_lyapunov.pdf}
     \caption{\rev{Empirical verification of the Dissipation-Injection Law (Theorem~\ref{thm:drop_jump}). (a) Macroscopic decay of the piecewise Lyapunov energy $V(S^{(k)})$ into a bounded low-energy regime consistent with convergence to $\Omega$. (b) Microscopic steady-state trajectory exhibiting exponential intra-partition dissipation (smooth drops) punctuated by bounded path-switching injections (vertical jumps).}}
     \label{fig:lyapunov_dynamics}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[!t]
     \centering
-    \includegraphics[width=0.88\textwidth]{ren_fig3_dwell_time.pdf}
+    \includegraphics[width=\columnwidth]{ren_fig3_dwell_time.pdf}
     \caption{\rev{Empirical verification of Block-wise Dissipation Dynamics (Proposition~\ref{prop:block_dynamics} and Theorem~\ref{thm:practical_stability}). (a) Stabilized SRA with temporal dwell regularization ($T_d=5$) enforces $T_d-1=4$ consecutive intra-block exponential cooling steps between block-boundary updates, suppressing switching frequency by $5\times$. (b) Base SRA without dwell regularization ($T_d=1$) exhibits persistent irregular step-by-step chattering.}}
     \label{fig:dwell_cooling}
-\end{figure*}
+\end{figure}
 
 \subsection{Macroscopic Structural Relaxation and Equilibrium Analysis}
 \label{subsec:dynamic_relaxation}
@@ -706,21 +706,21 @@ Table~\ref{tab:structural_benefits_stats} reports the macroscopic equilibrium pr
 \begin{figure*}[tbp]
     \centering
     \subfloat[BA network: SRA acts as a proactive performance optimizer.\label{fig:perf_ba_stacked}]{%
-    \begin{minipage}{0.98\textwidth}
+    \begin{minipage}{0.96\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.22\textheight,keepaspectratio]{performance_comparison_ba.eps}
+        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_ba.eps}
     \end{minipage}
-    }\\[-1pt]
+    }\\[-3pt]
     \subfloat[WS network: SRA maintains stability beyond the congestion knee.\label{fig:perf_ws_stacked}]{%
-    \begin{minipage}{0.98\textwidth}
+    \begin{minipage}{0.96\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.22\textheight,keepaspectratio]{performance_comparison_ws.eps}
+        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_ws.eps}
     \end{minipage}
-    }\\[-1pt]
+    }\\[-3pt]
     \subfloat[ER network: SRA trades latency for reliability under structural limits.\label{fig:perf_er_stacked}]{%
-    \begin{minipage}{0.98\textwidth}
+    \begin{minipage}{0.96\textwidth}
         \centering
-        \includegraphics[width=\textwidth,height=0.22\textheight,keepaspectratio]{performance_comparison_er.eps}
+        \includegraphics[width=\textwidth,height=0.195\textheight,keepaspectratio]{performance_comparison_er.eps}
     \end{minipage}
     }
     \caption{Comparative dynamic traffic performance across the topological spectrum. The results confirm SRA's ability to transition its control strategy based on the underlying network structure.}
@@ -737,12 +737,12 @@ Sequentially removing hubs in descending order of initial BC across 50 trials, w
 \end{equation}
 Fig.~\ref{fig:robustness_summary_stats} shows a sustained $>60\%$ PDR advantage in BA graphs via pre-attack stress dispersion, an emergent $\sim 20\%$ peak advantage in WS graphs under heavy damage, and neutral $0\%$ overhead in ER graphs.
 
-\begin{figure*}[tbp]
+\begin{figure}[!t]
     \centering
-    \includegraphics[width=0.78\textwidth]{robustness_advantage_summary_stats.eps}
+    \includegraphics[width=\columnwidth]{robustness_advantage_summary_stats.eps}
     \caption{The SRA PDR advantage over Dijkstra under a targeted hub-removal attack. The results validate SRA's capacity to provide topological hardening in vulnerable networks (BA) and adaptive survival in hybrid ones (WS).}
     \label{fig:robustness_summary_stats}
-\end{figure*}
+\end{figure}
 
 \rev{\subsection{Component Ablation Study and Comparison Against Stronger Baselines}
 \label{subsec:ablation_baselines}
@@ -783,7 +783,7 @@ The quantitative results at heavy load ($\rho = 0.9$, 30 trials with normal-appr
 \begin{figure*}[tbp]
     \centering
     \includegraphics[width=\textwidth]{fig_revision_ablation_baselines.pdf}
-    \caption{\rev{Component ablation and baseline comparison across 30 trials (shaded bands/error bars denote 95\% CI). (a) Throughput vs.\ load on BA ($N=100$). (b) Loss rate and switching frequency at $\rho=0.9$, showing Full SRA ($T_d=5$) cuts flapping by $80.4\%$ ($99.5\% \to 19.5\%$) vs.\ $\alpha=1$, $T_d=1$, and FT-inspired IGP heuristics. (c) Cross-topology throughput at $\rho=0.9$ (BA, WS, ER).}}
+    \caption{\rev{Component ablation and baseline comparison across 30 trials (shaded bands/error bars denote 95\% CI; asterisks in the shared legend mark the six variants shown as bars in (c)). (a) Throughput vs.\ load on BA ($N=100$). (b) Loss rate and switching frequency at $\rho=0.9$, showing Full SRA ($T_d=5$) cuts flapping by $80.4\%$ ($99.5\% \to 19.5\%$) vs.\ $\alpha=1$, $T_d=1$, and FT-inspired IGP heuristics. (c) Cross-topology throughput at $\rho=0.9$ (BA, WS, ER).}}
     \label{fig:ablation_baselines}
 \end{figure*}
 
@@ -797,7 +797,7 @@ To test realistic operational environments with non-uniform demand, heterogeneou
     \item \textbf{Controlled Sensing Noise Injection (Fig.~\ref{fig:hetero_timevarying_noise}(c)):} Adding per-step multiplicative Gaussian noise $\hat{\kappa}_i^{(k)} = \max\{0, \widetilde{\kappa}_i^{(k)}(1 + \mathcal{N}(0, \sigma^2))\}$ ($\sigma \in \{0\%, 5\%, 10\%, 20\%, 30\%\}$), low-pass leaky integration ($\alpha=0.1$) attenuates high-frequency fluctuations, holding Generalized Weighted SRA nearly invariant ($66.99 \pm 11.60 \to \mathbf{66.94 \pm 11.75}$ pkts/step; PDR $78.84\% \to 78.78\%$) and above Topology-Only SRA ($64.70 \to 64.35$), Static BC ($61.72 \to 61.04$), and Reactive BC ($54.99 \to 54.55$).
 \end{enumerate}}
 
-\begin{figure*}[tbp]
+\begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{fig_revision_hetero_timevarying_noise.pdf}
     \caption{\rev{Robustness under non-uniform traffic, bimodal heterogeneous capacities, time-varying surges with hotspot permutation, and sensing noise (30 trials, 95\% CI). (a) Skewed Pareto gravity traffic $W_{st}$ and degree-decoupled bimodal capacities: Generalized Weighted SRA ($\widetilde{\kappa}_i$) significantly outperforms Dijkstra, Reactive BC ($\alpha=1$), FT-Inspired IGP Penalty, Static BC, and Topology-Only SRA ($p_{\text{Holm}} = 8.67 \times 10^{-6}$). (b) Cold-start delivered throughput over $1{,}000$ steps under a surge plus hotspot shift at $t=350$ ($\rho: 0.6 \to 1.1 \to 0.7$). (c) Sensitivity to multiplicative sensing noise $\sigma \in [0\%, 30\%]$.}}
@@ -812,10 +812,14 @@ We conclude by justifying $(\alpha, \beta_I, T_d)$ and evaluating scalability ac
 \paragraph{1) Joint $(\alpha, \beta_I)$ and Dwell-Time $T_d$ Sensitivity}
 Fig.~\ref{fig:sensitivity_3d} displays 3D response surfaces over $\alpha \in [0.05, 0.50] \times \beta_I \in [5.0, 50.0]$ on BA ($N=100, \rho=0.8$). Here $\alpha$ sets relaxation time $\tau_{\text{relax}} = -1/\ln(1-\alpha) \approx 1/\alpha$ epochs and $\beta_I$ scales cost penalties relative to hop diameter; a wide plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10.0, 40.0]$ sustains $\sim 74$--$75$~pkts/step throughput, $\sim 0.06$ loss, and $\sim 0.5$--$0.6$-step latency. In Fig.~\ref{fig:dwell_scalability}(a) ($T_d \in \{1,2,3,5,8,10\}$, $K_{\max}=200, T=1{,}000$), raising $T_d$ from $1$ to $5$ cuts switching monotonically from $99.5\%$ ($100.0\%$ tail) to $19.5\%$ ($20.0\%$ tail) while holding $99.43\%$ PDR ($89.50$ pkts/step), whereas $T_d \in \{8, 10\}$ reduces switching ($12.0\%, 9.5\%$) at the cost of sluggish adaptation ($93.15\%, 90.40\%$ PDR). Thus $(\alpha=0.1, \beta_I=10, T_d=5)$ sits at the Pareto knee.
 
-\begin{figure*}[tbp]
+\begin{figure*}[t]
     \centering
+    {\footnotesize\bfseries
+    \makebox[0.33\textwidth][c]{(a) Throughput (pkts/step)}%
+    \makebox[0.33\textwidth][c]{(b) Packet Loss Rate}%
+    \makebox[0.33\textwidth][c]{(c) Average Latency (steps)}}\\[1pt]
     \includegraphics[width=\textwidth]{sensitivity_3d_surfaces_full.pdf}
-    \caption{\rev{Three-dimensional hyperparameter sensitivity surfaces across learning rate $\alpha \in [0.05, 0.50]$ and pressure-cost gain $\beta_I \in [5.0, 50.0]$ on BA networks ($N=100, \rho=0.8$), showing (left) Throughput (packets/timestep), (center) Packet Loss Rate, and (right) Average Latency (timesteps). The wide, flat performance plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10, 40]$ around $(\alpha=0.1, \beta_I=10)$ shows stable performance across a wide hyperparameter range.}}
+    \caption{\rev{Three-dimensional hyperparameter sensitivity surfaces across learning rate $\alpha \in [0.05, 0.50]$ and pressure-cost gain $\beta_I \in [5.0, 50.0]$ on BA networks ($N=100, \rho=0.8$), showing (a) Throughput (packets/timestep), (b) Packet Loss Rate, and (c) Average Latency (timesteps). The wide, flat performance plateau across $\alpha \in [0.05, 0.30]$ and $\beta_I \in [10, 40]$ around $(\alpha=0.1, \beta_I=10)$ shows stable performance across a wide hyperparameter range.}}
     \label{fig:sensitivity_3d}
 \end{figure*}
 
@@ -879,7 +883,7 @@ The boundary conditions, failure regimes, and operational limits of SRA are summ
 \begin{enumerate}
     \item \textbf{Limitations of Unweighted Betweenness Centrality vs.\ Generalized Weighted Stress:} Pure topological BC ($\kappa_i$ in Eq.~\eqref{eq:bc_definition}) assumes uniform all-pairs traffic ($W_{st} \equiv 1$) and homogeneous node service rates ($\mu_i \equiv \mu$). If a low-capacity node ($\mu_j \ll \mu_{\min,\text{core}}$) lies on a peripheral detour or demand is skewed across OD pairs, unweighted BC may overload low-capacity detours and violate the slack condition in Eq.~\eqref{eq:hetero_capacity_condition}. In such heterogeneous environments, operators must deploy generalized weighted stress $\widetilde{\kappa}_i(S; W, \mu)$ (Eq.~\eqref{eq:generalized_stress}) via Proposition~\ref{prop:perf-bridge}(ii) (validated in Fig.~\ref{fig:hetero_timevarying_noise}(a)).
     \item \textbf{Topological Hard Limits (Cut-Vertices, Bridge Links, and Symmetric Lattices):} SRA's peak-shaving guarantee (Lemma~\ref{lem:block-budget}) relies on Assumption~1 (vertex-disjoint alternative paths) and initial centrality asymmetry. In tree-like graphs or networks partitioned by a cut-vertex $v_{\text{cut}}$ or single bridge link, all paths between separated components traverse $v_{\text{cut}}$ ($\Delta_{v_{\text{cut}}}^- = 0$), so routing alone cannot reduce its load. Conversely, in symmetric regular lattices ($\kappa_{\max} = \bar{\kappa}$), no stress concentration exists to relax, keeping gains marginal ($<2\%$).
-    \item \textbf{Latency-Stretch Trade-off in Dense Homogeneous Grids:} Under moderate-to-high load in ER graphs (Fig.~\ref{fig:perf_comparison_stacked}(c)), tail packet-loss reduction trades a small increase in mean hop count/latency. For ultra-low-latency flows where even a 1-hop detour violates strict SLA deadlines under light load, SRA should be gated by an activation threshold ($\kappa_{\max}/\mu_u > \theta_{\text{act}}$).
+    \item \textbf{Latency-Stretch Trade-off in Dense Homogeneous Graphs:} Under moderate-to-high load in ER graphs (Fig.~\ref{fig:perf_comparison_stacked}(c)), tail packet-loss reduction trades a small increase in mean hop count/latency. For ultra-low-latency flows where even a 1-hop detour violates strict SLA deadlines under light load, SRA should be gated by an activation threshold ($\kappa_{\max}/\mu_u > \theta_{\text{act}}$).
     \item \textbf{Centralized Overhead at Hyper-Scale ($N > 10^3$):} Exact shortest-path centrality scales as $O(N(E + N\log N))$ ($4585.10$~ms eval / $917.52$~ms amortized at $T_d=5$ for $N=500$; Table~\ref{tab:scalability_table}). For hyper-scale networks ($N \ge 5{,}000$) requiring sub-second loops, distributed INT/flow-counting approximations (Section~\ref{subsec:sra_mechanism}) or $k$-shortest-path subgraph restriction should be used.
     \item \textbf{Hyperparameter Over-Regularization ($\beta_I \gg 40$ or $T_d \ge 8$):} As seen in Figs.~\ref{fig:sensitivity_3d} and~\ref{fig:dwell_scalability}(a), excessive penalty gain ($\beta_I > 40$) adds detour latency, while overly long dwell times ($T_d \ge 8$) slow transient adaptation. Operators should size parameters within $\alpha \in [0.05, 0.30], \beta_I \in [10, 40]$, and $T_d \in [3, 5]$ (cf.\ Eq.~\eqref{eq:design_parameter_Td}).
 \end{enumerate}
