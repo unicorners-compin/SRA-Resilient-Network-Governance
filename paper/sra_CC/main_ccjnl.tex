@@ -735,12 +735,12 @@ Sequentially removing hubs in descending order of initial BC across 50 trials, w
 \label{eq:pdr_advantage}
 \text{Adv.\ (\%)} = \frac{\text{PDR}_{\text{SRA}} - \text{PDR}_{\text{Dijkstra}}}{\text{PDR}_{\text{Dijkstra}}} \times 100\%.
 \end{equation}
-Fig.~\ref{fig:robustness_summary_stats} shows a sustained $>60\%$ PDR advantage in BA graphs via pre-attack stress dispersion, an emergent $\sim 20\%$ peak advantage in WS graphs under heavy damage, and neutral $0\%$ overhead in ER graphs.
+Fig.~\ref{fig:robustness_summary_stats} shows a \rev{PDR advantage peaking above $200\%$ (and sustained above $60\%$ across heavy removal) in BA graphs via pre-attack stress dispersion, while WS and ER graphs exhibit steadily growing advantages reaching $\sim 55\%$--$60\%$ and $\sim 45\%$--$50\%$, respectively, under severe node loss.}
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{robustness_advantage_summary_stats.eps}
-    \caption{The SRA PDR advantage over Dijkstra under a targeted hub-removal attack. The results validate SRA's capacity to provide topological hardening in vulnerable networks (BA) and adaptive survival in hybrid ones (WS).}
+    \caption{The SRA PDR advantage over Dijkstra under a targeted hub-removal attack. The results validate SRA's capacity to provide topological hardening in vulnerable networks (BA) and adaptive survival in hybrid (WS) \rev{and homogeneous (ER)} ones.}
     \label{fig:robustness_summary_stats}
 \end{figure}
 
@@ -872,7 +872,7 @@ WS Small-World & 500 & 2000 & $4586.97 \pm 39.12$ & $917.91$ & $41.00\%$ & $389.
 \subsection{\rev{Synthesis of Theoretical and Empirical Findings}}
 We modeled SRA as a non-smooth differential inclusion \cite{Aubin1984Differential}, proving global convergence and bounded tracking energy while validating topology-aware control across synthetic and carrier networks:
 \begin{itemize}
-    \item \textbf{Heterogeneous and Carrier Topologies (BA, G\'EANT, Deltacom, UsCarrier):} Cuts peak centrality by $29.79\%$--$83.76\%$ ($5.63\%$ path stretch on BA), boosts throughput by $+18.99\%$ to $+37.40\%$ on Topology Zoo backbones ($+114.56\%$ on $N=500$ BA), and sustains $>60\%$ PDR advantage under hub removal.
+    \item \textbf{Heterogeneous and Carrier Topologies (BA, G\'EANT, Deltacom, UsCarrier):} Cuts peak centrality by $29.79\%$--$83.76\%$ ($5.63\%$ path stretch on BA), boosts throughput by $+18.99\%$ to $+37.40\%$ on Topology Zoo backbones ($+114.56\%$ on $N=500$ BA), and sustains $>60\%$ \rev{(peak $>200\%$)} PDR advantage under hub removal.
     \item \textbf{Hybrid and Homogeneous Topologies (WS, ER):} Suppresses post-knee congestion collapse without unnecessary detours on already balanced topologies.
 \end{itemize}
 
