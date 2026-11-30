@@ -36,8 +36,8 @@ The algorithm and analysis in this paper are initialized within $X$ ($S^{(0)}\in
 \end{equation}
 any bounded subset $B\subset X$ remains in $X$ for all $n\ge 0$ ($\Phi(n,B)\subset X$).
 
-\rev{\textit{(d) Exponential Attraction from Perturbed Initial States $S^{(0)} \in [-1/\beta_I + \epsilon, \infty)^N$:}
-Suppose a perturbed initial state $S^{(0)}$ lies outside $X=[0,1]^N$ while preserving positive node costs $C_i^{(0)} = 1 + \beta_I S_i^{(0)} > 0$. For each step $k \ge 0$ and coordinate $i \in \{1,\dots,N\}$, define the coordinate-wise upper and lower box-violation excesses with respect to $[0,1]$:
+\rev{\textit{(d) Exponential Attraction from Perturbed Initial States $S^{(0)} \in [-1/\beta_I + \delta_0, \infty)^N$ ($\delta_0 > 0$):}
+Suppose a perturbed initial state $S^{(0)}$ lies outside $X=[0,1]^N$ while preserving positive node costs $C_i^{(0)} = 1 + \beta_I S_i^{(0)} \ge \beta_I \delta_0 > 0$. For each step $k \ge 0$ and coordinate $i \in \{1,\dots,N\}$, define the coordinate-wise upper and lower box-violation excesses with respect to $[0,1]$:
 \begin{equation}
 \delta^+_{k,i} := \max\{S_i^{(k)} - 1,\, 0\}, \qquad \delta^-_{k,i} := \max\{-S_i^{(k)},\, 0\}.
 \end{equation}
@@ -191,7 +191,7 @@ Taking the limit superior as $m\to\infty$ gives the steady-state radius.
 \section{Proof of Theorem 4}
 \label{app:proof_thm_practical_stability}
 \begin{IEEEproof}
-(a) \rev{By Algorithm~1, shortest-path recomputations and route switches occur only at block boundaries $\tau_m = m T_d$, separated by $T_d - 1$ frozen steps. Thus, the number of switches in any window of length $T \ge 1$ satisfies $N_{\text{sw}}(T) \le \lceil T / T_d \rceil$, which implies $\bar{f}_{\text{sw}} = \limsup_{T\to\infty} N_{\text{sw}}(T)/T \le 1/T_d$.}
+(a) \rev{By Algorithm~1, shortest-path recomputations and route switches occur only at block boundaries $\tau_m = m T_d$, separated by $T_d - 1$ frozen steps. Thus, the number of switches in any horizon of length $K \ge 1$ epochs satisfies $N_{\text{sw}}(K) \le \lceil K / T_d \rceil$, which implies $\bar{f}_{\text{sw}} = \limsup_{K\to\infty} N_{\text{sw}}(K)/K \le 1/T_d$.}
 (b) This result is a direct consequence of solving the inter-block recurrence, as shown in the proof of Theorem 3(a), where $\tilde{C}/(1-\gamma^{T_d})$ decreases monotonically toward $\tilde{C}$ with $T_d$.
 \end{IEEEproof}
 
@@ -207,16 +207,16 @@ Let $\kappa^{(m)}$ and $\kappa^{(m+1)}$ denote the stress profiles before and af
 \begin{equation}
 \kappa_u^{(m+1)} = \kappa_{\max}^{(m)} - \Delta_u^- \le \kappa_{\max}^{(m)} - \delta.
 \end{equation}
-Meanwhile, for any other node $j \in V \setminus \{u\}$, let $\mathcal{D}_{\text{in}}^{(m)}(j)$ denote the set of OD pairs whose shortest-path transit fraction $\sigma_{st}(j)/\sigma_{st}$ through node $j$ increases at step $m+1$. The net stress increment on node $j$ is bounded by its route-redistribution budget $B_j^{(m)}$:
+Meanwhile, for any other node $j \in V \setminus \{u\}$, let $\mathcal{D}_{\text{in}}^{(m)}(j)$ denote the set of OD pairs whose shortest-path transit fraction $\sigma_{st}(j)/\sigma_{st}$ through node $j$ increases at step $m+1$. The net stress increment on node $j$ is bounded by its a priori route-redistribution budget $\bar{B}_j^{(m)}$:
 \begin{equation}
-\kappa_j^{(m+1)} - \kappa_j^{(m)} \le (\kappa_j^{(m+1)} - \kappa_j^{(m)})_+ =: B_j^{(m)} \le \sum_{(s,t)\in\mathcal{D}_{\text{in}}^{(m)}(j)} W_{st}
+\kappa_j^{(m+1)} - \kappa_j^{(m)} \le (\kappa_j^{(m+1)} - \kappa_j^{(m)})_+ =: B_j^{(m)} \le \bar{B}_j^{(m)} := \sum_{(s,t)\in\mathcal{D}_{\text{in}}^{(m)}(j)} W_{st}
 \end{equation}
-(where $W_{st} \equiv 1$ for unweighted BC, so $B_j^{(m)} \le |\mathcal{D}_{\text{in}}^{(m)}(j)|$).
+(where $W_{st} \equiv 1$ for unweighted BC, so $\bar{B}_j^{(m)} = |\mathcal{D}_{\text{in}}^{(m)}(j)|$).
 
 \noindent\textit{2) Strict Peak Reduction under Non-Overloading Diversion:}
-By the Non-Overloading Diversion Condition in Eq.~(19), every node $j \in V \setminus \{u\}$ has sufficient slack to absorb $B_j^{(m)}$ without exceeding $\kappa_{\max}^{(m)} - \delta$:
+By the Non-Overloading Diversion Condition in Eq.~(19), every node $j \in V \setminus \{u\}$ has sufficient slack to absorb $\bar{B}_j^{(m)}$ without exceeding $\kappa_{\max}^{(m)} - \delta$:
 \begin{equation}
-\kappa_j^{(m+1)} \le \kappa_j^{(m)} + B_j^{(m)} \le \kappa_{\max}^{(m)} - \delta, \qquad \forall j \in V \setminus \{u\}.
+\kappa_j^{(m+1)} \le \kappa_j^{(m)} + B_j^{(m)} \le \kappa_j^{(m)} + \bar{B}_j^{(m)} \le \kappa_{\max}^{(m)} - \delta, \qquad \forall j \in V \setminus \{u\}.
 \end{equation}
 Combining the bound for $i=u$ and the bound for all $j \in V \setminus \{u\}$ yields
 \begin{equation}
@@ -252,11 +252,11 @@ Dividing the two expressions gives the exact proportionality in Eq.~(22):
 Similarly, under heterogeneous service rates $\mu_i > 0$ and demands $W_{st} \ge 0$, using the generalized stress $\widetilde{\kappa}_i(S;W,\mu) = \frac{1}{\mu_i}\sum_{s\neq i\neq t} W_{st}\frac{\sigma_{st}(i)}{\sigma_{st}}$ in Eq.~(2) gives node $i$'s utilization as $\rho\,\widetilde{\kappa}_i < 1$, so $\rho_{\max}(\widetilde{\kappa}) = \min_{i \in V}(1/\widetilde{\kappa}_i) = 1/\widetilde{\kappa}_{\max}$, and whenever $\widetilde{\kappa}'_{\max} < \widetilde{\kappa}_{\max}$ we obtain $\rho_{\max}(\widetilde{\kappa}')/\rho_{\max}(\widetilde{\kappa}) = \widetilde{\kappa}_{\max}/\widetilde{\kappa}'_{\max} > 1$.
 
 \noindent\textit{(iii) Sufficient Condition under Heterogeneous Service Rates with Unweighted BC:}
-Let $\rho_0 := \rho_{\max}(\kappa) = \min_{i \in V}(\mu_i/\kappa_i)$. Because $\rho_{\max}(\kappa') = \min_{i \in V}(\mu_i/\kappa'_i)$ is the minimum over all $i \in V$, the inequality $\rho_{\max}(\kappa') \ge \rho_0$ holds if and only if $\mu_i / \kappa'_i \ge \rho_0$ holds simultaneously for every $i \in V$. Since $\kappa'_u \le \kappa_{\max} - d$ for the relieved peak $u$ and $\kappa'_j \le \kappa_j + B_j$ for all $j \in V \setminus \{u\}$, we have $\frac{\mu_u}{\kappa'_u} \ge \frac{\mu_u}{\kappa_{\max}-d}$ and $\frac{\mu_j}{\kappa'_j} \ge \frac{\mu_j}{\kappa_j+B_j}$. Consequently, the joint condition in Eq.~(23):
+Let $\rho_0 := \rho_{\max}(\kappa) = \min_{i \in V}(\mu_i/\kappa_i)$. Because $\rho_{\max}(\kappa') = \min_{i \in V}(\mu_i/\kappa'_i)$ is the minimum over all $i \in V$, the inequality $\rho_{\max}(\kappa') \ge \rho_0$ holds if and only if $\mu_i / \kappa'_i \ge \rho_0$ holds simultaneously for every $i \in V$. Since $\kappa'_u \le \kappa_{\max} - d$ for the relieved peak $u$ and $\kappa'_j \le \kappa_j + B_j \le \kappa_j + \bar{B}_j$ for all $j \in V \setminus \{u\}$, we have $\frac{\mu_u}{\kappa'_u} \ge \frac{\mu_u}{\kappa_{\max}-d}$ and $\frac{\mu_j}{\kappa'_j} \ge \frac{\mu_j}{\kappa_j+\bar{B}_j}$. Consequently, the joint condition in Eq.~(23):
 \begin{equation}
-\frac{\mu_u}{\kappa_{\max} - d} \ge \rho_0 \quad \text{and} \quad \frac{\mu_j}{\kappa_j + B_j} \ge \rho_0,\quad \forall j \in V \setminus \{u\},
+\frac{\mu_u}{\kappa_{\max} - d} \ge \rho_0 \quad \text{and} \quad \frac{\mu_j}{\kappa_j + \bar{B}_j} \ge \rho_0,\quad \forall j \in V \setminus \{u\},
 \end{equation}
-is sufficient to guarantee $\rho_{\max}(\kappa') = \min\big\{\frac{\mu_u}{\kappa'_u},\, \min_{j\neq u}\frac{\mu_j}{\kappa'_j}\big\} \ge \rho_0$ (and strict inequality $\rho_{\max}(\kappa') > \rho_0$ whenever the inequalities in (23) are strict).}
+is sufficient to guarantee $\rho_{\max}(\kappa') = \min\big\{\frac{\mu_u}{\kappa'_u},\, \min_{j\neq u}\frac{\mu_j}{\kappa'_j}\big\} \ge \rho_0$ (and strict inequality $\rho_{\max}(\kappa') > \rho_0$ whenever the inequalities in (23) are strict, e.g., when $u$ is the unique pre-relaxation capacity bottleneck with $\mu_j/\kappa_j > \rho_0$ for all $j\neq u$ and strict slack holds).}
 \end{IEEEproof}
 
 
