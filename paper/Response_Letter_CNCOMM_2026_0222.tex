@@ -41,7 +41,7 @@ Dear Associate Editor-in-Chief Prof.\ Ying-Chang Liang, Associate Editor, and An
 
 We sincerely thank the Associate Editor-in-Chief, the Associate Editor, and the two anonymous Reviewers for taking the time to evaluate our manuscript (ID: \textbf{CNCOMM-2026-0222}). We appreciate your constructive comments and detailed critiques, which helped us identify and resolve important mathematical imprecisions, implicit assumptions, and empirical gaps in the original submission.
 
-In accordance with the journal guidelines, all revisions in the main manuscript are \textbf{\textcolor{blue}{highlighted in blue text}} (with an accompanying clean copy without revision markup), and the complete step-by-step mathematical proofs (Sections~S-A through S-J) are provided in the standalone \textbf{Supplementary Material (\texttt{sm.pdf})} so that the main manuscript remains concise and well-structured. All section, table, and figure references below strictly follow the numbering in the revised \textit{China Communications} manuscript (Roman numerals for top-level sections I--V, Arabic numerals for subsections 1.1--5.3, Tables~1--5, and Figs.~1--13). Below, we respond to \textbf{every comment individually}---first restating the Editor's or Reviewer's comment, and then presenting our point-by-point response and the corresponding manuscript revisions.
+In accordance with the journal guidelines, all revisions in the main manuscript are \textbf{\textcolor{blue}{highlighted in blue text}} (with an accompanying clean copy without revision markup), and the complete step-by-step mathematical proofs (Sections~S-A through S-J) are provided in the standalone \textbf{Supplementary Material (\texttt{sm.pdf})} so that the main manuscript remains concise and well-structured. All section, table, and figure references below strictly follow the numbering in the revised \textit{China Communications} manuscript (Roman numerals for top-level sections I--V, Arabic numerals for subsections 2.1--5.3, Tables~1--5, and Figs.~1--13). Below, we respond to \textbf{every comment individually}---first restating the Editor's or Reviewer's comment, and then presenting our point-by-point response and the corresponding manuscript revisions.
 
 \vspace{0.5em}
 \hrule
@@ -343,14 +343,14 @@ We sincerely thank Reviewer~1 for providing a comprehensive and constructive 34-
 % R1.28
 \cbox{Reviewer 1 --- Comment R1.28 (Improve Mathematical Notation Consistency)}{The Reviewer notes minor inconsistencies in mathematical notation across sections and appendices and recommends unifying all symbols.}
 
-\noindent\textbf{Response:} We audited and unified all mathematical notation across the main text (\texttt{main\_ccjnl.tex} / \texttt{main.tex}) and the Supplementary Material (\texttt{sm.tex}): $k \in \mathbb{N}$ denotes the discrete control epoch, $|E|$ denotes edge count, $M$ denotes the number of distinct shortest-path configurations, $S_i^{(k)} \in [0,1]$ denotes the normalized structural stress state, $q_i^{(k)} = \mathrm{norm}(\kappa_i^{(k)}) \in [0,1]$ denotes the normalized instantaneous stress feedback, $E_k = \|S^{(k)}-q^{(k)}\|_2^2$ denotes the discrete-time tracking energy, $\mu_i$ denotes node service rate, $B_{\max}$ denotes node buffer capacity, and $T_d \in \mathbb{Z}_+$ denotes the minimum dwell time.
+\noindent\textbf{Response:} We audited and unified all mathematical notation across the main manuscript and the Supplementary Material (\texttt{sm.pdf}): $k \in \mathbb{N}$ denotes the discrete control epoch, $|E|$ denotes edge count, $M$ denotes the number of distinct shortest-path configurations, $S_i^{(k)} \in [0,1]$ denotes the normalized structural stress state, $q_i^{(k)} = \mathrm{norm}(\kappa_i^{(k)}) \in [0,1]$ denotes the normalized instantaneous stress feedback, $E_k = \|S^{(k)}-q^{(k)}\|_2^2$ denotes the discrete-time tracking energy, $\mu_i$ denotes node service rate, $B_{\max}$ denotes node buffer capacity, and $T_d \in \mathbb{Z}_+$ denotes the minimum dwell time.
 
 \hrulefill
 
 % R1.29
 \cbox{Reviewer 1 --- Comment R1.29 (Strengthen Connection Between Theory and Experiments)}{The Reviewer suggests explicitly linking each theoretical theorem/proposition to the corresponding empirical figures and tables in Section IV.}
 
-\noindent\textbf{Response:} We added explicit cross-references throughout \textbf{Sections~3 and 4} connecting each theoretical result to its empirical verification:
+\noindent\textbf{Response:} We added explicit cross-references throughout \textbf{Sections~III and IV} connecting each theoretical result to its empirical verification:
 \begin{itemize}[leftmargin=1.8em]
     \item \textbf{Lemma~1 \& Theorem~1} (Box invariance and attraction to compact limit set $\Omega$) $\leftrightarrow$ consistent with the bounded tracking-energy decay in \textbf{Fig.~6(a)} and cross-scale unit-peak invariance in \textbf{Section~4.8};
     \item \textbf{Theorem~2} (Discrete-time Drop-Jump tracking energy bound $E_{k+1} \le (1-\alpha)E_k + \bar{\Delta}^2/\alpha$) $\leftrightarrow$ directly visualized in \textbf{Fig.~6} (\texttt{ren\_fig2\_lyapunov.pdf});
